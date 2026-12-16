@@ -33,12 +33,19 @@ if [[ -z "$device" ]]; then
 fi
 
 mkdir -p build
+result="build/TestResults-$(date +%s).xcresult"
 echo "== Build + app tests"
 xcodebuild test \
   -project Lab.xcodeproj \
   -scheme Lab \
   -destination "id=$device" \
-  -resultBundlePath "build/TestResults-$(date +%s).xcresult" \
+  -resultBundlePath "$result" \
   CODE_SIGNING_ALLOWED=NO \
-  -quiet
+  -quiet || status=$?
+
+echo "== App test summary"
+xcrun xcresulttool get test-results summary --path "$result" --compact 2>/dev/null \
+  | python3 -c 'import json,sys; d=json.load(sys.stdin); print("%s: %s passed, %s failed, %s skipped" % (d.get("result"), d.get("passedTests", 0), d.get("failedTests", 0), d.get("skippedTests", 0)))' \
+  || echo "(no summary; see $result)"
+if [[ -n "${status:-}" ]]; then exit "$status"; fi
 echo "== All green"
