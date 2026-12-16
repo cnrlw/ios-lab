@@ -1,0 +1,6 @@
+// Copy to Local.xcconfig (or run `make setup`, which does it for you).
+// Find your team id: Xcode → Settings → Accounts → your Apple ID → team,
+// or run: security find-certificate -c "Apple Development" -p | openssl x509 -noout -subject
+// and read the OU= value.
+DEVELOPMENT_TEAM = ABCDE12345
+// BUNDLE_ID_PREFIX = com.yourname

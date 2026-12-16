@@ -1,0 +1,13 @@
+// Shared build settings. Committed.
+// Personal values (your Apple team) go in Local.xcconfig, which `make setup` creates
+// and git ignores. Anything in Local.xcconfig overrides the defaults below.
+
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+
+// Bundle ids must be unique per Apple account. Override in Local.xcconfig if signing complains.
+BUNDLE_ID_PREFIX = com.cnrlw
+
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"
